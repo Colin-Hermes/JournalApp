@@ -2,31 +2,18 @@ import  Grid from "@mui/material/Grid";
 import  TextField  from "@mui/material/TextField";
 import  Typography  from "@mui/material/Typography";
 import Button  from '@mui/material/Button';
+import GoogleIcon from '@mui/icons-material/Google';
+import Link from '@mui/material/Link';
+import { Link as RouterLink } from "react-router";
+import { AuthLayout } from "../layout/AuthLayout";
+
 
 
 
 export const LoginPage = () => {
   return (
-    <Grid 
-     container //para que tome todo el ancho de la pantalla
-     spacing={0} // para que no haya espacio entre los hijos
-     direction="column" //es como el flexbox
-     alignItems="center"
-     justifyContent="center"
-    sx={{minHeight: '100vh', backgroundColor: 'primary.main', p:4}}>
-
-      <Grid 
-        className='box-shadow'
-        size={{xs:12, sm:3, lg:3}}
-        sx={{ backgroundColor: 'white', padding: 3, borderRadius:2}}
-      >
-          <Typography
-            variant="h5"
-            sx={{mb:1}}  
-          >
-            Login
-          </Typography>
-
+    
+        <AuthLayout title="Login">
           <form action="">
               <Grid 
                 container 
@@ -65,15 +52,23 @@ export const LoginPage = () => {
                     </Grid>
                     <Grid  size={{xs:12, sm:6}}>
                       <Button variant="contained" fullWidth>
-                        Google
+                        <GoogleIcon/>   
+                        <Typography sx={{ml:1}}>Google</Typography>
                       </Button>
                     </Grid>
 
                 </Grid>
+                    <Grid container direction="row" justifyContent="flex-end" >
+                        <Link component={RouterLink} to="/auth/register" sx={{cursor:'pointer'}} >
+                          Crear una cuenta
+                        </Link>
+                    </Grid>
+
+                
               </Grid>
           </form>
-      </Grid>
-    </Grid>
+          </AuthLayout>
+     
   )
 }
 
